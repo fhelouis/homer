@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FCP HOMER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- FCP HOMER - pannello in stile hardware vintage: due unita' rack, HOMER e HOMER SCOPE (si puo' chiudere).
+     Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only -->
+<div id="stage"><div id="rack">
+  <div class="unit" id="u1">
+    <div class="ear left"><i class="screw"></i><i class="screw"></i></div>
+    <div class="ear right"><i class="screw"></i><i class="screw"></i></div>
+    <div class="face">
+      <header>
+        <div class="brand"><img src="logo-engraved.svg" alt="HOMER"><span>FELICIANO CHIRIACO PLUGINS</span></div>
+        <div class="plate" id="presetPlate"><button class="arrow" data-step="-1">&#9664;</button><div class="pname" id="presetName">Init</div><button class="arrow" data-step="1">&#9654;</button></div>
+        <div class="levels" id="levels"></div>
+        <div class="mem" id="mem"></div>
+        <div class="power"><i class="led on" id="powerLed"></i><div id="sw-active"></div></div>
+      </header>
+      <section class="main" id="main"></section>
+      <section class="lower">
+        <div class="vu"><canvas id="vu" width="440" height="250"></canvas><div class="vusel" id="vusel"></div></div>
+        <div class="guard" id="guard"></div>
+        <div class="meters">
+          <div class="mlabel">ADAPTIVE</div><div class="ladder" id="ladder"></div>
+          <div class="mlabel">CORRELATION</div><div class="corr"><i id="corrDot"></i><span>-1</span><span>0</span><span>+1</span></div>
+          <div class="mlabel small" id="matchRead">MATCH 0.0 dB</div>
+        </div>
+      </section>
+      <footer>
+        <span class="maker"><svg class="fcpbadge" viewBox="-2 -2 540 226" aria-label="FCP"><defs><mask id="fcpm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="620" height="300"><rect x="-40" y="-40" width="620" height="300" fill="#fff"/><rect x="-40" y="95" width="620" height="11" fill="#000"/></mask></defs><g mask="url(#fcpm)" fill="none" stroke="currentColor" stroke-width="44"><path d="M22 200V22H140M22 108H120"/><path d="M152.2 42A78 78 0 1 0 152.2 158" transform="translate(168 0)"/><path d="M22 200V22H92A43 43 0 0 1 92 108H22" transform="translate(360 0)"/></g></svg>PSYCHOACOUSTIC SOUND PROCESSOR</span>
+        <span id="help">&nbsp;</span>
+        <span class="fright"><button id="ioBtn" class="tiny io"></button><button id="langBtn" class="tiny lang"></button><button id="scopeBtn" class="tiny">SCOPE</button><span id="ver">HOMER 1.0</span></span>
+      </footer>
+    </div>
+  </div>
+  <div class="unit" id="u2">
+    <div class="ear left"><i class="screw"></i></div>
+    <div class="ear right"><i class="screw"></i></div>
+    <div class="face">
+      <div class="scctl">
+        <div class="sctitle">HOMER<b>SCOPE</b></div>
+        <div id="scopeSel"></div>
+        <div class="srcsel" id="scopeSrc"></div>
+      </div>
+      <div class="screen"><canvas id="scope" width="1880" height="428"></canvas></div>
+    </div>
+  </div>
+</div></div>
+<div id="tip"></div>
+<script src="presets-data.js"></script>
+<script src="scope.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+</body>
+</html>

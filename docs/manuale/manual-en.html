@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP HOMER 1.0 · Manual</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Psychoacoustic sound processor · AU / VST3 plug-in</div>
+<div class="s">Bass, presence, air and stereo width with a few knobs · voice and ess protection · ISO 226 adaptive bands · loudness-matched A/B · up to 16 channels (7.1.4)</div>
+<span class="v">VERSION 1.0 · USER MANUAL</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open source software (GNU AGPL-3.0-only)<br>macOS 11 or later (Apple Silicon and Intel): Audio Unit and VST3 · Windows 10 / 11 and Linux 64-bit: VST3 (Beta)</div>
+</section>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li>1. What HOMER is</li><li>2. Installation</li><li>3. First start: email and support</li><li>4. Quick start</li>
+<li>5. The window</li><li>6. INPUT: Drive</li><li>7. LOW: Bass and Comp</li><li>8. PROCESS: Tune and Process</li>
+<li>9. LC-EQ: LC Freq and Intensity</li><li>10. STEREO: Expander</li><li>11. OUTPUT and Active</li><li>12. HOMER GUARD</li>
+<li>13. Meters</li><li>14. HOMER SCOPE</li><li>15. Presets and memories A B C D</li><li>16. Multichannel: formats and channel order</li>
+<li>17. HOMER in your DAW (Ableton Push, Logic, REAPER)</li><li>18. Mouse and keyboard</li><li>19. Recipes</li><li>20. FAQ</li><li>21. Credits and licenses</li>
+</ul>
+
+<h2 id="what">1. What HOMER is</h2>
+<p>FCP HOMER is a <b>psychoacoustic sound processor</b>: it lets you hear better what is already in the mix but stays masked. It brings out the <b>low end</b> (round or tight), moves <b>detail</b> forward above a frequency you choose, adds soft <b>air</b> on top and <b>widens</b> the stereo image, all with a few knobs. It works like the classic studio hardware enhancers, with improvements those machines never had:</p>
+<ul>
+<li><b>HOMER GUARD</b>: <b>esses</b> stay as in the original (Ess Guard) and the <b>voice never drops</b> when the beat comes in (Voice Guard);</li>
+<li><b>Adaptive</b>: the bands adjust themselves following the <b>ISO 226</b> equal-loudness curves, at your listening level;</li>
+<li><b>Match</b>: <b>loudness-matched</b> A/B (BS.1770), so you judge the sound, not the volume;</li>
+<li><b>Delta</b>: listen only to what HOMER adds;</li>
+<li><b>mono safe</b>: the Expander never changes the mono sum, the lows can stay mono and the widening pulls back by itself if the correlation drops too far;</li>
+<li><b>multichannel</b> up to 16 channels, including 5.1, 7.1 and 7.1.4, with the <b>channel order</b> selector for input and output;</li>
+<li><b>zero latency</b>, 21 factory presets, four memories A B C D and the <b>HOMER SCOPE</b> meters.</li>
+</ul>
+<p>HOMER works on a whole mix, on the master, on a voice, on a drum bus, on an instrument or on old recordings that need new life.</p>
+<div class="fig"><img src="shots/homer-window-en.jpg"><i>The HOMER window: the main rack on top, the HOMER SCOPE unit below (it closes with the SCOPE button).</i></div>
+
+<h2 id="install">2. Installation</h2>
+<p>Download HOMER from its page on <b>felicianochiriaco.it</b> (after entering your email) or from <b>FCP Factory</b>, which picks the right file for your computer by itself.</p>
+<h3>macOS (11 Big Sur or later)</h3>
+<p>There are two installers: <code>FCP-HOMER-1.0.0-AppleSilicon.pkg</code> for M1, M2, M3, M4 Macs and <code>FCP-HOMER-1.0.0-Intel.pkg</code> for Intel Macs (Apple menu › About This Mac › Chip or Processor). The installer puts:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>Audio Unit (FCP HOMER.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP HOMER.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>FCP Factory</td><td>Applications (if not already there)</td></tr></table>
+<ol>
+<li>Double-click the <code>.pkg</code>. The package is not signed with an Apple certificate: if macOS blocks it, <b>right click › Open</b> (or System Settings › Privacy &amp; Security › Open Anyway).</li>
+<li>Follow the steps. At the end the installer refreshes the Audio Unit list by itself.</li>
+<li>Open your DAW and rescan the plug-ins if needed. HOMER is under <b>FCP Plugins › FCP HOMER</b> (Audio Unit: <code>aufx Homr Fcpl</code>).</li>
+</ol>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>The setup <code>FCP-HOMER-1.0.0-Windows-x64-setup.exe</code> installs the VST3 in <code>C:\Program Files\Common Files\VST3</code>, the folder every DAW scans, and puts README, LEGGIMI, license and the FCP Factory installer in <code>C:\Program Files\FCP HOMER</code>. At the end it offers to install FCP Factory too. The setup is not signed: if Windows says "Windows protected your PC", click <b>More info › Run anyway</b>. The plug-in window uses the web component of Windows (WebView2), already present on up-to-date Windows 10 and 11. Remove it from Settings › Apps › FCP HOMER.</p>
+<h3>Linux (Beta)</h3>
+<p>The archive <code>FCP-HOMER-1.0.0-Linux-x64.tar.gz</code> contains the VST3, <code>install.sh</code>, README, LEGGIMI and FCP Factory (AppImage). Extract it and run <code>./install.sh</code>: it copies the plug-in in <code>~/.vst3</code> without administrator rights (<code>./install.sh --uninstall</code> removes it). On Linux, for now, the plug-in shows the <b>generic controls of your DAW</b> (all parameters, automatable) and takes the <b>email</b> from FCP Factory or FCP PRECISION: start FCP Factory once and enter your email there.</p>
+<div class="note">The Windows and Linux versions are <b>Beta</b>: built from the same code as the Mac version, but not yet tested on those systems in every DAW. If you find a problem, write to Feliciano: every report helps.</div>
+
+<h2 id="first">3. First start: email and support</h2>
+<p>Like every FCP software, HOMER asks for an <b>email</b> the first time. If you already gave it to FCP PRECISION or FCP Factory on the same computer, HOMER takes it from there. Until there is an email, HOMER lets the audio pass unchanged.</p>
+<div class="two"><div class="fig"><img src="shots/homer-email-en.jpg"><i>The email request at the first start.</i></div>
+<div class="fig"><img src="shots/homer-about-en.jpg"><i>About HOMER (click on the logo): version, license, email, support status, links to the website and to this manual.</i></div></div>
+<p>The email tells Feliciano who uses HOMER, recognises supporters and brings you news (you can unsubscribe at any time). With the email HOMER sends only a random code of the computer, the version and the operating system: <b>your audio never leaves your computer</b>. Without internet it works anyway and sends the email later.</p>
+<p>HOMER is <b>free and complete</b>, with no time limits and no blocked features. If you have not donated, the first time you open it in each DAW session a support window asks you to wait <b>8 seconds</b>. With a donation to MID SIDE APS (suggested <b>10 €</b> for HOMER, <b>30 €</b> for all FCP software) the window no longer appears: in <b>About</b> type the email you donated with and press <b>Check</b>.</p>
+
+<h2 id="quick">4. Quick start</h2>
+<ol>
+<li>Insert HOMER on the track or bus (as an insert, not on a send).</li>
+<li>Open the preset menu (click on the name in the display) and pick a starting point: for example <b>Mix Clarity</b> on a mix, <b>Vocal Presence</b> on a voice, <b>Tight Kick</b> on kick and 808.</li>
+<li>Turn <b>Process</b> until you hear more detail and depth, then <b>Tune</b> to choose where the detail starts (to the right, brighter).</li>
+<li>Turn <b>Bass</b>: left (SOFT) round lows, right (TIGHT) dry lows.</li>
+<li>If air is missing, raise <b>Intensity</b> in the LC-EQ; for more width, raise <b>Expander</b>.</li>
+<li>Keep <b>Match</b> on and compare with <b>Active</b> (or the <b>B</b> key): you hear the difference at the same volume.</li>
+</ol>
+<div class="tip">Golden rule: an enhancer sounds best when it is subtle. Find the point where the sound "opens", then go back one step.</div>
+
+<h2 id="window">5. The window</h2>
+<p>The window is a two-unit rack. Resize it by dragging the corner of the DAW window: the rack always scales as a whole, never cut.</p>
+<table><tr><th>Area</th><th>What is there</th></tr>
+<tr><td>Top bar</td><td>logo (click: About), preset display with arrows, IN/OUT meters, memories A B C D, ACTIVE LED and toggle</td></tr>
+<tr><td>Knob row</td><td>INPUT (Drive), LOW (Bass, Comp), PROCESS (Tune, Process), LC-EQ (LC Freq, Intensity), STEREO (Expander), OUTPUT (Output)</td></tr>
+<tr><td>Middle row</td><td>needle VU (OUT, BASS GR, ESS), HOMER GUARD (five knobs and five toggles), ADAPTIVE (LOW MID HI AIR bands), CORRELATION, MATCH reading</td></tr>
+<tr><td>Foot</td><td>I/O selector (format and channel order), EN / IT language, SCOPE button, version and track format</td></tr>
+<tr><td>HOMER SCOPE</td><td>second unit with the STEREO, WAVE, SPECTRO, SONO displays and the IN / OUT / DELTA source</td></tr></table>
+<p>Hovering over a control shows a help line at the bottom right (in English or Italian, with the EN IT button). The language is remembered for every instance.</p>
+<div class="fig small"><img src="shots/homer-small-en.jpg"><i>With SCOPE off a single, larger unit remains.</i></div>
+
+<h2 id="input" class="pb">6. INPUT: Drive</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Drive</td><td class="r">-20 … +6 dB (0)</td><td>Level into the HOMER network. More Drive, stronger effect, with the same Process and Intensity. It does not change the level of the original: it changes how hard the signal "pushes" the added networks.</td></tr></table>
+<p>Use Drive to adapt HOMER to very quiet or very loud tracks: on a track recorded low raise it a few dB, on an already loud master lower it for a more discreet effect.</p>
+
+<h2 id="low">7. LOW: Bass and Comp</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Bass</td><td class="r">SOFT 10 … 0 … TIGHT 10</td><td>Left (<b>SOFT</b>): a gentle low-pass adds round, deep lows; right (<b>TIGHT</b>): a band around 110 Hz adds dry, punchy lows. Centre: no added bass. The amount also depends on <b>Process</b>.</td></tr>
+<tr><td>Comp</td><td class="r">OFF … 10</td><td>Compressor on the added low branch only (threshold from -8 to -30 dBFS, ratio up to 6:1, 10 dB soft knee). Keeps the new bass steady: useful on 808, synth bass and kick. The GR LED lights up when it compresses.</td></tr></table>
+<div class="tip">SOFT for acoustic music, soft pop, piano and warm spoken voice; TIGHT for rap, electronic music, rock and wherever the kick must stay defined.</div>
+
+<h2 id="process">8. PROCESS: Tune and Process</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Tune</td><td class="r">22 kHz … 1.1 kHz (3 kHz)</td><td>The frequency above which detail comes forward (12 dB/octave high-pass in parallel). To the right the frequency goes down and the sound gets <b>brighter</b>; to the left the effect stays in the very top only.</td></tr>
+<tr><td>Process</td><td class="r">0 … 10</td><td>Amount of the Tune and Bass networks added to the original (10 = +6 dB above Tune). At the same time, below Tune the <b>dominant mids</b> step back a little: this gives the feeling of depth and "unmasking".</td></tr></table>
+<p>Tune and Process work together: with a low Tune (towards 1.1 kHz) a little Process is enough; with a high Tune (towards 10-22 kHz) you can raise Process more without harshness. The <b>Tame Bright</b> preset uses high Tune and Process to calm over-bright material.</p>
+
+<h2 id="lceq">9. LC-EQ: LC Freq and Intensity</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>LC Freq</td><td class="r">2 … 20 kHz</td><td>Where the soft high band starts, with a slight resonance in the style of a coil (LC) filter.</td></tr>
+<tr><td>Intensity</td><td class="r">0 … 10</td><td>Amount of the LC high band, in parallel (10 = +6 dB). Esses stay as in the original thanks to <b>Ess Guard</b>.</td></tr></table>
+<p>The LC-EQ is the "air": unlike Process, which brings detail forward, the LC adds a soft, silky light. For a voice try LC Freq between 8 and 12 kHz; for a master between 12 and 16 kHz.</p>
+
+<h2 id="stereo">10. STEREO: Expander</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Expander</td><td class="r">0 … 20</td><td>Widens the Side above <b>Mono Freq</b> (Side × (1 + value/20)). The Mid does not change, so the <b>mono sum stays identical</b> even with the Expander at maximum. If the output correlation falls below <b>Corr Floor</b>, the widening pulls back by itself.</td></tr></table>
+<p>On a mono track the Expander does nothing (there is no Side to widen). In surround formats it widens the symmetric pairs (L/R, Ls/Rs, …) like stereo; the centre stays mono.</p>
+
+<h2 id="output">11. OUTPUT and Active</h2>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Output</td><td class="r">-20 … +6 dB (0)</td><td>Output level, after Match. The <b>OVL</b> LED lights up if the output goes over 0 dBFS.</td></tr>
+<tr><td>Active</td><td class="r">Off / On</td><td>On/off for A/B comparisons, with a short fade (no clicks). When off the output is identical to the input. It is different from the DAW bypass, which stays available.</td></tr></table>
+
+<h2 id="guard" class="pb">12. HOMER GUARD</h2>
+<p>The middle row collects the HOMER improvements: the protections and the automatic adjustments.</p>
+<table><tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Adaptive</td><td class="r">0 … 100 % (60)</td><td>Follows the ISO 226 equal-loudness curves. HOMER measures five bands (80 Hz, 500 Hz, 1.6 kHz, 4.5 kHz, 11 kHz), converts them to phon at your listening level and compares them with a typical master balance: it <b>adds where a band is perceived weak, less where it is already full</b>. With too much bass it raises the highs a little (masking). 0 % = classic HOMER, no adaptation.</td></tr>
+<tr><td>Listen</td><td class="r">60 … 100 dB SPL (80)</td><td>Your monitoring level. The quieter you listen, the weaker lows and highs are perceived (ISO 226): Adaptive takes it into account. Keep 80 for normal studio listening, 70 for quiet listening, 90 for loud listening.</td></tr>
+<tr><td>Ess Guard</td><td class="r">0 … 100 % (100)</td><td>During sibilants the added highs step back: <b>esses never get harsher</b>. It watches the ratio between 4-12 kHz and 200 Hz-3 kHz against its average: a constant high sound (cymbals, synths) is not touched. Measured: with Intensity 8 esses rise by 0.06 dB (without Ess Guard +4.6 dB), highs outside the esses by +4.1 dB.</td></tr>
+<tr><td>Voice (toggle)</td><td class="r">Off / On (On)</td><td>Voice Guard: adaptation is slow and Match, after 3 seconds, moves at most 0.03 dB per second. So <b>when the beat comes in the voice does not drop</b> (measured: 0.22 dB instead of 2.7 dB).</td></tr>
+<tr><td>Mono Freq</td><td class="r">OFF … 400 Hz (150)</td><td>Below this frequency the Expander never widens.</td></tr>
+<tr><td>Mono Bass (toggle)</td><td class="r">Off / On</td><td>Makes the lows below Mono Freq mono (Side below 60 Hz at -31 dB). Useful for vinyl, clubs and mono playback.</td></tr>
+<tr><td>Corr Floor</td><td class="r">-0.5 … 0.9 (0.2)</td><td>If the output stereo correlation falls below this value, the Expander pulls back by itself.</td></tr>
+<tr><td>Match (toggle)</td><td class="r">Off / On (On)</td><td>Loudness-matched A/B: HOMER measures input and output loudness (BS.1770, 100 ms blocks, last 30 s) and applies the same gain to all channels, so the output is as loud as the original (within 0.3 LU). The <b>MATCH</b> reading under the correlation shows how much it corrects.</td></tr>
+<tr><td>Delta (toggle)</td><td class="r">Off / On</td><td>Listen to <b>only what HOMER adds</b> (output minus input). Useful to hear where Tune works, how much low end Bass adds, whether Ess Guard is protecting the esses.</td></tr>
+<tr><td>LFE (toggle)</td><td class="r">Off / On</td><td>Surround formats only: the LFE passes untouched (Off, only Drive and Output) or is processed in mono (On).</td></tr></table>
+<div class="note">With <b>Match</b> on, HOMER never sounds "better because louder": if you like it more when it is on, it is the sound. Turn Match off only when you want HOMER to really raise the level (for example on a master, before the limiter).</div>
+
+<h2 id="meters">13. Meters</h2>
+<table><tr><th>Meter</th><th>What it shows</th></tr>
+<tr><td>IN / OUT</td><td>Input and output peak in dBFS, with the numeric value</td></tr>
+<tr><td>VU · OUT</td><td>Output level with VU needle ballistics (scale -20 to +3)</td></tr>
+<tr><td>VU · BASS GR</td><td>Gain reduction of the bass Comp (0 … -20 dB)</td></tr>
+<tr><td>VU · ESS</td><td>How much Ess Guard is pulling back the highs on the esses</td></tr>
+<tr><td>ADAPTIVE</td><td>Current weight of each band (LOW, MID, HI, AIR): the higher the column, the more HOMER adds in that band</td></tr>
+<tr><td>CORRELATION</td><td>Output stereo correlation from -1 to +1: towards +1 mono compatible, below 0 phase problems</td></tr>
+<tr><td>MATCH</td><td>Volume correction applied by Match, in dB</td></tr></table>
+
+<h2 id="scope">14. HOMER SCOPE</h2>
+<p>The second rack unit shows the sound in four ways (<b>DISPLAY</b> selector) and from three points (<b>IN</b>, <b>OUT</b>, <b>Δ DELTA</b> source). Open and close it with the <b>SCOPE</b> button in the foot.</p>
+<table><tr><th>Display</th><th>What it shows</th></tr>
+<tr><td>STEREO</td><td>M/S goniometer with phosphor persistence, correlation over the last 10 seconds, CORR and BALANCE readings</td></tr>
+<tr><td>WAVE</td><td>Live scrolling waveform, 10 seconds, L and R lanes (with OUT the input stays in grey behind, to see what changes)</td></tr>
+<tr><td>SPECTRO</td><td>Long spectrogram, 60 seconds, amber phosphor: great to see where Tune and LC-EQ work over the whole song</td></tr>
+<tr><td>SONO</td><td>Live sonogram, 10 seconds, more detailed</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/homer-stereo-en.jpg"><i>STEREO: goniometer and correlation.</i></div><div class="fig"><img src="shots/homer-wave-en.jpg"><i>WAVE: 10-second waveform.</i></div></div>
+<div class="fig small"><img src="shots/homer-sono-en.jpg"><i>SONO: detailed sonogram.</i></div>
+<div class="tip">With the <b>Δ DELTA</b> source the SCOPE shows only what HOMER adds: the quickest way to see whether the air ends up on the esses or whether the Expander also works on the lows.</div>
+
+<h2 id="presets" class="pb">15. Presets and memories A B C D</h2>
+<p>Click on the name in the display to open the preset menu; the ◀ ▶ arrows step through Init, the factory presets and then yours. The <b>Feliciano Chiriaco</b> submenu holds the author's ten favourites.</p>
+<div class="fig small"><img src="shots/homer-presets-en.jpg"><i>The preset menu.</i></div>
+<table><tr><th>Group</th><th>Presets</th></tr>
+<tr><td>Mix bus</td><td>Mix Clarity (more detail and depth on a whole mix) · Rap mix open (open rap mix, tight low end) · Gentle depth (subtle depth)</td></tr>
+<tr><td>Mastering</td><td>Italian rap master (air and punch, esses untouched, bass mono) · Master Sparkle (gentle air and focus) · Electronic master wide (wide highs, solid mono low end) · Acoustic master natural (natural openness for acoustic and classical)</td></tr>
+<tr><td>Vocals</td><td>Rap vocal front (rap voice forward, esses as recorded) · Vocal Presence (voice forward without harsh esses) · Sung vocal air (air on sung vocals) · Podcast voice (clear speech even at low listening levels)</td></tr>
+<tr><td>Drums and bass</td><td>Tight Kick (dry lows for kick and 808) · 808 Round (round, steady 808) · Drum bus snap (snap and detail on the bus) · Soft Deep Low (round, deep lows)</td></tr>
+<tr><td>Instruments</td><td>Acoustic guitar shine (sparkle and width) · Wide Synths (wider image, bass mono) · Piano depth (depth and body)</td></tr>
+<tr><td>Restoration</td><td>Vinyl and cassette revive (life back to transfers) · Old Recording (clarity back to dull recordings) · Tame Bright (calms over-bright material)</td></tr></table>
+<h3>Your presets</h3>
+<p>From the menu: <b>Save as…</b> with a name; to replace one, choose the same name and confirm with a second click on "Replace?"; to delete it, × then "Delete?". Your presets live in a shared file: you find them in every instance and every project.</p>
+<h3>Memories A B C D</h3>
+<p>Four memories to compare different settings on the same track. Each memory is saved automatically when you switch to another: set A, switch to B and try another idea, go back to A to compare. The memories are saved with the DAW project.</p>
+
+<h2 id="multi">16. Multichannel: formats and channel order</h2>
+<p>HOMER takes the format from the track: mono, stereo, quad, 5.0, 5.1, 7.1, 7.1.4 and up to 16 discrete channels, with the same channel count at input and output. Symmetric pairs (L/R, Ls/Rs, Lrs/Rrs, the heights) are processed like stereo, the centre in mono, the LFE according to the LFE toggle; Match uses a single gain for all channels, so the surround balance does not change.</p>
+<p>With 5.1, 7.1 and 7.1.4 the <b>order</b> of the channels matters, and it changes from one environment to another. The selector in the foot (<b>I/O</b>, which with surround becomes for example <b>IN FILM · OUT SMPTE</b>) opens a menu with two columns: the <b>input</b> order and the <b>output</b> order.</p>
+<div class="fig small"><img src="shots/homer-io-en.jpg"><i>The channel order selector on a 5.1 track.</i></div>
+<table><tr><th>Order</th><th>5.1</th><th>7.1</th><th>Where it is used</th></tr>
+<tr><td>SMPTE / ITU</td><td>L R C LFE Ls Rs</td><td>L R C LFE Ls Rs Lrs Rrs</td><td>most DAWs, WAV, Dolby, Logic, REAPER, Ableton</td></tr>
+<tr><td>Film / Pro Tools</td><td>L C R Ls Rs LFE</td><td>L C R Ls Rs Lrs Rrs LFE</td><td>Pro Tools, cinema, many post-production systems</td></tr>
+<tr><td>DTS</td><td>L R Ls Rs C LFE</td><td>L R Ls Rs C LFE Lrs Rrs</td><td>DTS masters and files</td></tr>
+<tr><td>AAC / MPEG</td><td>C L R Ls Rs LFE</td><td>C L R Ls Rs Lrs Rrs LFE</td><td>AAC, MPEG-4</td></tr></table>
+<p>In 7.1.4 the four heights follow the eight 7.1 channels (Ltf Rtf Ltr Rtr). Inside HOMER the order is always SMPTE: if input and output differ, HOMER also <b>converts</b> from one order to the other. Mono, stereo and quad need no choice.</p>
+
+<h2 id="daw">17. HOMER in your DAW</h2>
+<ul>
+<li><b>Zero latency</b>: you can use it while recording and on monitoring.</li>
+<li>Every parameter is <b>automatable</b>; when you move a knob with the mouse, the DAW records the start and end of each gesture.</li>
+<li>The state (parameters, memories, preset, channel order) is saved with the project.</li>
+</ul>
+<h3>Ableton Live and Ableton Push</h3>
+<p>The parameters are ordered for the <b>banks of eight knobs</b> of Push (and other controllers): open HOMER on Push and step through the banks with the page buttons.</p>
+<table><tr><th>Bank</th><th>Knobs 1-8</th></tr>
+<tr><td>1 · Sound</td><td>Drive · Bass · Bass Comp · Tune · Process · LC Freq · Intensity · Stereo Expander</td></tr>
+<tr><td>2 · Guard</td><td>Output · Active · Match · Delta · Adaptive · Listening Level · Ess Guard · Voice Guard</td></tr>
+<tr><td>3 · Mono and surround</td><td>Mono Freq · Mono Bass · Corr Floor · LFE</td></tr></table>
+<p>The switches (Active, Match, Delta, Voice Guard, Mono Bass, LFE) show <b>Off / On</b>. If Live does not show every parameter in the device view, press the device's <b>Configure</b> button and move the controls you need.</p>
+<h3>Logic Pro</h3>
+<p>Audio FX › Audio Units › FCP Plugins › FCP HOMER, as <b>Stereo</b>, <b>Dual Mono</b> or multichannel on surround tracks.</p>
+<h3>REAPER</h3>
+<p>It appears as <b>VST3: FCP HOMER (FCP Plugins)</b> and <b>AU: FCP HOMER (FCP Plugins)</b>. On a track with more than 2 channels set the track channel count and the plug-in pins: HOMER uses the same channel count at input and output.</p>
+
+<h2 id="keys">18. Mouse and keyboard</h2>
+<table><tr><th>Gesture</th><th>Effect</th></tr>
+<tr><td>Drag up/down</td><td>turns the knob</td></tr>
+<tr><td>Shift (or ⌘) + drag</td><td>fine adjustment</td></tr>
+<tr><td>Mouse wheel</td><td>small steps; with Shift even finer</td></tr>
+<tr><td>Double-click on the knob</td><td>back to the default value</td></tr>
+<tr><td>Click on the value</td><td>type the number: accepts "2.8k", "2,8 kHz", "-3 dB", "soft 4", "tight 2", "off"; Enter confirms, Esc cancels</td></tr>
+<tr><td>B (or Space bar)</td><td>Active on/off, while the HOMER window has the focus</td></tr>
+<tr><td>Click on the logo</td><td>About HOMER</td></tr></table>
+<div class="note">While the HOMER window has the focus, the <b>Space bar</b> switches HOMER on and off instead of starting the DAW. To start playback, click on an area of the DAW first.</div>
+
+<h2 id="recipes" class="pb">19. Recipes</h2>
+<h3>Clearer whole mix</h3>
+<p>Mix Clarity preset. Process 4-6, Tune 3-5 kHz, Bass TIGHT 2-4, Intensity 3-5 with LC Freq 12 kHz, Expander 5. Match on.</p>
+<h3>Voice forward without harsh esses</h3>
+<p>Vocal Presence preset. Tune 2.5-4 kHz, Process 4-6, Intensity 4-6 with LC Freq 10 kHz, Ess Guard 100 %, Expander 0 (mono voice). Watch the VU in ESS mode to see Ess Guard at work.</p>
+<h3>Rap master</h3>
+<p>Italian rap master preset. Bass TIGHT, Comp 3-5, Mono Bass on with Mono Freq 120-150 Hz, moderate Intensity. Put HOMER before the limiter.</p>
+<h3>Round 808</h3>
+<p>808 Round preset. Bass SOFT 4-6, Comp 5-7: the added low end stays steady even on long notes.</p>
+<h3>Old recording or transfer</h3>
+<p>Old Recording or Vinyl and cassette revive preset. Low Tune (1.5-3 kHz), Process 5-7, Adaptive 80-100 %, Mono Bass on for vinyl.</p>
+
+<h2 id="faq">20. FAQ</h2>
+<h4>I hear no difference.</h4>
+<p>Check that ACTIVE is on, that there is an email (otherwise HOMER lets the audio pass) and that Process or Intensity are not at 0. With Match on the difference is colour, not volume: try Delta to hear what it adds.</p>
+<h4>The sound is too harsh.</h4>
+<p>Lower Process or move Tune to the left; check that Ess Guard is at 100 %; lower Drive.</p>
+<h4>Do I lose anything in mono?</h4>
+<p>No: the Expander leaves the mono sum identical. With Mono Bass the lows are mono too.</p>
+<h4>The level moves by itself.</h4>
+<p>That is Match adapting the volume to the original; with Voice Guard on it does so slowly. Turn Match off if you want a fixed gain.</p>
+<h4>The window is empty on Windows.</h4>
+<p>Update Windows (WebView2 component). The audio and the DAW controls work anyway.</p>
+<h4>My DAW does not find HOMER.</h4>
+<p>Rescan the plug-ins. On the Mac: Audio Unit in /Library/Audio/Plug-Ins/Components, VST3 in /Library/Audio/Plug-Ins/VST3.</p>
+
+<h2 id="credits">21. Credits and licenses</h2>
+<p><b>FCP HOMER</b> · concept, development and sound by Feliciano Chiriaco (Feliciano Chiriaco Plugins), with MID SIDE APS. Free and open source software under the <b>GNU Affero General Public License version 3</b> (AGPL-3.0-only): you may use it for any purpose, also commercial; if you modify it and distribute it, the changes must be released under the same license keeping the credits.</p>
+<p>Third-party components: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK on Windows (BSD-3). Reference standards: ISO 226 (equal-loudness contours), ITU-R BS.1770 (loudness).</p>
+<p>HOMER is an original project and is not affiliated with any other manufacturer. Other trademarks mentioned belong to their owners.</p>
+<p class="mu">Contacts and news: felicianochiriaco.it · HOMER page: felicianochiriaco.it/software-homer.html</p>
+</body></html>
