@@ -1,5 +1,5 @@
 // FCP HOMER - processore psicoacustico (smascheramento, bassi soft/tight, alte LC, allargamento stereo).
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 //
 // Catena per ogni coppia (o canale mono), latenza zero:
 //   ingresso x Drive -> somma in parallelo all'originale di

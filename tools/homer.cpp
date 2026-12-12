@@ -3,7 +3,7 @@
 //   homer params              elenco dei parametri (id, intervallo, partenza)
 //   homer presets             elenco dei preset
 //   homer loudness FILE.wav   loudness integrata BS.1770 (senza porta relativa) e picco
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
