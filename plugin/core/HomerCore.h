@@ -17,7 +17,7 @@
 
 namespace homer {
 
-constexpr const char* kHomerVersion = "1.0.0";
+constexpr const char* kHomerVersion = "1.0.1";
 
 class HomerCore {
 public:

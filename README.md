@@ -41,7 +41,7 @@ plugin AU / VST3 per Mac (Apple Silicon e Intel, validatore VST3 47/47, auval), 
 
 | Miglioria | Come funziona | Misura |
 |---|---|---|
-| **Match** (A/B a loudness pari) | loudness BS.1770 integrata di ingresso e uscita (blocchi di 100 ms, ultimi 30 s), stesso guadagno su tutti i canali | pink noise: uscita entro 0,3 LU; su 17 MARZO entro 0,07 LU |
+| **Match** (A/B a loudness pari) | loudness BS.1770 integrata di ingresso e uscita (blocchi di 100 ms, ultimi 30 s), stesso guadagno su tutti i canali | pink noise: uscita entro 0,3 LU; su un brano rap di prova entro 0,07 LU |
 | **Delta** | si ascolta solo ciò che HOMER aggiunge | uscita = processato - ingresso (scarto 4e-9) |
 | **Ess Guard** | rapporto 4-12 kHz / 200 Hz-3 kHz contro la sua media mobile: durante le sibilanti il ramo alto aggiunto si ritira; un acuto costante non viene toccato | Intensity 8: esse +0,06 dB (senza: +4,6 dB), alte fuori dalle esse +4,1 dB |
 | **Voice Guard** | adattamento lento e Match che dopo 3 s si muove al massimo di 0,03 dB/s: quando entra il beat la voce non scende | calo della voce 0,22 dB (senza la regola su Match: 2,7 dB) |
@@ -88,7 +88,7 @@ nel browser una prova sintetica che segue Tune, Process ed Expander.
 - `engine/` motore C++17 senza dipendenze (`Homer.h/.cpp`, `Dsp.h`, `Presets.h`, `Wav.h/.cpp`)
 - `tools/homer.cpp` riga di comando; `tests/homer_test.cpp` prove
 - `ui/` pannello HTML in stile hardware vintage (alluminio spazzolato, manopole nere, levette, LED, VU a lancetta);
-  si scala sempre intero nella finestra. Prova nel browser: configurazione `homer-ui` in `.claude/launch.json`
+  si scala sempre intero nella finestra. Prova nel browser: configurazione `homer-ui` in `launch.json`
   (misure finte). Ponte verso il plugin: `window.homer` (vedi intestazione di `ui/app.js`).
 - brand kit: `VIXER/brand/homer/` (`python3 -I brand/homer/genera-brand.py` da VIXER)
 
