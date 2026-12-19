@@ -375,5 +375,5 @@ private:
 
 BEGIN_FACTORY_DEF("FCP Plugins", "https://felicianochiriaco.it", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(kHomerUid), PClassInfo::kManyInstances, kVstAudioEffectClass, "FCP HOMER",
-           0, "Fx|EQ|Spatial", "1.0.1", kVstVersionString, HomerVst::create)
+           0, "Fx|EQ|Spatial", "1.0.2", kVstVersionString, HomerVst::create)
 END_FACTORY

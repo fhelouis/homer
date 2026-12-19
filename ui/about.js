@@ -12,7 +12,7 @@ const PRICE = 10, PRICE_ALL = 30, NAG_S = 8;
 // impronta SHA-256 dell'email dell'autore (la stessa di PRECISION): l'autore e' sempre licenziato
 const OWNER_H = 'b4addd78e48686c38d096d9bbe0eb2fe59643d9ff2ea73c2535a062d78a8405c';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.1';
+let LIC = null, ACCOUNT = { email: '', valid: false }, VERSION = '1.0.2';
 
 // nel browser (prova senza plugin): stesse funzioni con localStorage
 const B = {
@@ -226,4 +226,31 @@ async function autoSupporter() {
   let nagDue = !(LIC && LIC.licensed);
   if (nagDue) { try { nagDue = !(await B.nagState()); } catch (e) {} }
   if (nagDue && !window.__noNag) await showNag();
+  window.__fcpStartDone = true;
 })();
+
+// ---------------------------------------------------------------- guida a riquadri della prima apertura (guide.js, uguale in tutti i software FCP)
+// parte dopo l'email e la finestra di sostegno; si vede una volta (file guide.json), poi si riapre col ?.
+if (window.FCPGuide) {
+  const t0 = Date.now();
+  FCPGuide.init({
+    accent: 'var(--brass)', lang: () => IT ? 'it' : 'en',
+    load: () => store('guide'), save: v => storeSet('guide', v),
+    busy: () => !!document.querySelector('.ovl') || (!window.__fcpStartDone && Date.now() - t0 < 20000),
+    steps: [
+    { sel: null, t: ['Welcome to HOMER', 'Benvenuto in HOMER'], x: ['A psychoacoustic processor: it brings forward lows and detail where the ear hears them weak, without raising the volume and without harsher esses. Hover any control: what it does appears in the line at the bottom. The ? button opens this guide again.', 'Un processore psicoacustico: porta avanti bassi e dettaglio dove l\'orecchio li sente deboli, senza alzare il volume e senza indurire le esse. Passa sopra un comando: cosa fa compare nella riga in basso. Il pulsante ? riapre questa guida.'] },
+    { sel: '#presetPlate', t: ['Presets', 'Preset'], x: ['Arrows: previous and next preset. Click the name for the list, to save your own and to load the ones by genre.', 'Frecce: preset precedente e successivo. Clic sul nome per l\'elenco, per salvare i tuoi e caricare quelli per genere.'] },
+    { sel: '#mem', t: ['Memories A B C D', 'Memorie A B C D'], x: ['Four settings to compare in a click: choose a letter and change the knobs, then switch letter to hear the difference.', 'Quattro regolazioni da confrontare con un clic: scegli una lettera e cambia le manopole, poi passa a un\'altra lettera per sentire la differenza.'] },
+    { sel: '#levels', t: ['Levels', 'Livelli'], x: ['Input and output peak level in dBFS: yellow from -9, red from 0.', 'Livello di picco in ingresso e in uscita in dBFS: giallo da -9, rosso da 0.'] },
+    { sel: '#sw-active', t: ['On / off', 'Acceso / spento'], x: ['Switches HOMER on and off for A/B comparisons. The latency stays the same, so the DAW never jumps.', 'Accende e spegne HOMER per i confronti A/B. La latenza resta uguale, la DAW non salta.'] },
+    { sel: '#main', t: ['The controls', 'I comandi'], x: ['INPUT (Drive) sets how hard the network works, LOW the character of the lows (Soft or Tight), PROCESS the brightness and the amount, LC-EQ a soft high band, STEREO the width above Mono Freq, OUTPUT the level.', 'INPUT (Drive) decide quanto lavora la rete, LOW il carattere dei bassi (Soft o Tight), PROCESS la brillantezza e la quantita\', LC-EQ una banda alta morbida, STEREO la larghezza sopra Mono Freq, OUTPUT il livello.'] },
+    { sel: '.vu', t: ['VU meter', 'VU meter'], x: ['The output level, or what HOMER is adding.', 'Il livello d\'uscita, o quello che HOMER sta aggiungendo.'] },
+    { sel: '#guard', t: ['HOMER GUARD', 'HOMER GUARD'], x: ['ADAPTIVE follows the equal-loudness curves at your LISTEN level, ESS GUARD keeps the esses as they were, MONO FREQ and the correlation floor keep the stereo safe in mono.', 'ADAPTIVE segue le curve di uguale loudness al tuo livello d\'ascolto (LISTEN), ESS GUARD lascia le esse come erano, MONO FREQ e la soglia di correlazione tengono lo stereo sicuro in mono.'] },
+    { sel: '.meters', t: ['Meters', 'Misure'], x: ['What HOMER is doing band by band, the stereo correlation and MATCH, the A/B at equal loudness.', 'Cosa sta facendo HOMER banda per banda, la correlazione stereo e MATCH, l\'A/B a loudness pari.'] },
+    { sel: '#u2', t: ['HOMER SCOPE', 'HOMER SCOPE'], x: ['Stereo goniometer and correlation, waveform, spectrogram and sonogram. IN, OUT or DELTA choose what it shows.', 'Goniometro stereo e correlazione, forma d\'onda, spettrogramma e sonogramma. IN, OUT o DELTA scelgono cosa mostrare.'] },
+    { sel: 'footer .fright', t: ['Format, language, scope', 'Formato, lingua, scope'], x: ['I/O sets the channel order for surround tracks, EN / IT changes the language, SCOPE shows or hides the second unit. ? opens this guide.', 'I/O sceglie l\'ordine dei canali per le tracce surround, EN / IT cambia la lingua, SCOPE mostra o nasconde la seconda unita\'. ? riapre questa guida.'] },
+    { sel: '.brand', t: ['About and license', 'Informazioni e licenza'], x: ['Click the HOMER logo for version, license and to support the project.', 'Clic sul logo di HOMER per la versione, la licenza e per sostenere il progetto.'] }
+    ]
+  });
+  const gb = document.getElementById('guideBtn'); if (gb) gb.onclick = () => FCPGuide.open();
+}
